@@ -1,26 +1,96 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "@fontsource/ibm-plex-mono/700.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* clevvr.io design tokens */
+  --color-warm-snow: #EFEBE6;
+  --color-deep-charcoal: #1E2426;
+  --color-soft-white: #FFFFFF;
+  --color-ice-blue: #E8F8F9;
+  --color-stone-grey: #6E7775;
+
+  /* Semantic mappings */
+  --color-background: var(--color-warm-snow);
+  --color-foreground: var(--color-deep-charcoal);
+  --color-card: var(--color-soft-white);
+  --color-card-foreground: var(--color-deep-charcoal);
+  --color-muted: #F5F2EE;
+  --color-muted-foreground: var(--color-stone-grey);
+  --color-border: #D8D3CD;
+  --color-input: #D8D3CD;
+  --color-ring: var(--color-deep-charcoal);
+  --color-primary: var(--color-deep-charcoal);
+  --color-primary-foreground: var(--color-soft-white);
+  --color-secondary: var(--color-ice-blue);
+  --color-secondary-foreground: var(--color-deep-charcoal);
+  --color-accent: var(--color-ice-blue);
+  --color-accent-foreground: var(--color-deep-charcoal);
+  --color-destructive: #C0392B;
+  --color-destructive-foreground: var(--color-soft-white);
+
+  /* Status colors */
+  --color-success: #1A7F5A;
+  --color-warning: #B05E00;
+  --color-info: #0B6E88;
+
+  /* Font */
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-sans: var(--font-mono);
+
+  /* Radius */
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #EFEBE6;
+  color: #1E2426;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  min-height: 100dvh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EFEBE6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8D3CD;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6E7775;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid #1E2426;
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background: #E8F8F9;
+  color: #1E2426;
 }
